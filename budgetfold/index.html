@@ -1370,6 +1370,7 @@ boot();
 #pbr-demo a,#pbr-buy{background:#f4b860;color:#1f2a24;text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:700;white-space:nowrap}
 #pbr-buy{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25);font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif}
 @media print{#pbr-demo,#pbr-buy,#pbr-m{display:none!important}}
+#pbr-ph{background:#e8f3ee;color:#1f4a3a;font:500 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:1px solid #c9e2d6}
 #pbr-left{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-weight:600}
 #pbr-m{position:fixed;inset:0;z-index:9000;background:rgba(20,26,22,.55);display:none;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 #pbr-m.on{display:flex}
@@ -1388,9 +1389,13 @@ boot();
 <script>(function(){
 var CAP=12,URL='https://www.etsy.com/listing/4642420931',added=0,prev=null,touched=false,last='';
 var BULK=/^(applyRaw|parsePaste|pasteClip|applyImport|importRsvps|importRecipes|importJson)$/;
-var GEN=/^(planWeek|rebuild|surprise|copyLast|startBlank|resetFile|fillDates|rollover|sortStops|tab|hideBanner|setTheme|cycleTheme)$/;
-var ADD=/^(add|new|dup|panAdd)/;
+var GEN=/^(planWeek|rebuild|surprise|copyLast|startBlank|resetFile|fillDates|rollover|sortStops|tab|hideBanner|setTheme|cycleTheme|energy|mood|mcycle|rTick|cmood|stepDone|doneTask|setDone|payBill|want|toTop|unTop|pickForMe|timer|finish|hTick)$/;
+var ADD=/^(add|new|dup|panAdd|quick|start|dumpTo|check)/;
 document.body.prepend(document.getElementById('pbr-demo'));
+if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var ph=document.createElement('div');ph.id='pbr-ph';
+ph.innerHTML='📱 <b>Works on your phone too.</b> The full app comes with a private phone link, and it syncs between your phone and computer.';
+document.getElementById('pbr-demo').after(ph);}
+
 var m=document.getElementById('pbr-m'),left=document.getElementById('pbr-left');
 function upd(){var n=Math.max(0,CAP-added);left.textContent=n?n+' of '+CAP+' demo adds left':'Demo limit reached';}upd();
 function show(kind){document.getElementById('pbr-h').textContent=kind==='bulk'?'That one’s in the full app':'You’ve hit the demo limit 🎉';
